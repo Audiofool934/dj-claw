@@ -1,0 +1,178 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Audiofool934/dj-claw/schemas/taste-memory.schema.json",
+  "title": "TasteMemory",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["profile_id", "updated_at", "version"],
+  "properties": {
+    "profile_id": {
+      "type": "string",
+      "description": "Local profile id. Public examples should use synthetic ids."
+    },
+    "version": {
+      "type": "string"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "summary": {
+      "type": "string"
+    },
+    "stable_preferences": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/preference"}
+    },
+    "negative_preferences": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/preference"}
+    },
+    "scene_associations": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/scene_association"}
+    },
+    "memory_anchors": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/memory_anchor"}
+    },
+    "current_trends": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/preference"}
+    },
+    "taste_graph": {
+      "$ref": "#/$defs/taste_graph"
+    },
+    "provenance": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/provenance_item"}
+    }
+  },
+  "$defs": {
+    "preference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["label", "confidence"],
+      "properties": {
+        "label": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "facets": {
+          "type": "array",
+          "items": {"type": "string"}
+        },
+        "confidence": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "last_seen": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "evidence_event_ids": {
+          "type": "array",
+          "items": {"type": "string"}
+        }
+      }
+    },
+    "scene_association": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["scene", "preferences"],
+      "properties": {
+        "scene": {
+          "type": "string"
+        },
+        "preferences": {
+          "type": "array",
+          "items": {"type": "string"}
+        },
+        "avoid": {
+          "type": "array",
+          "items": {"type": "string"}
+        },
+        "confidence": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      }
+    },
+    "memory_anchor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["label", "description"],
+      "properties": {
+        "label": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "related_subjects": {
+          "type": "array",
+          "items": {"type": "string"}
+        },
+        "confidence": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      }
+    },
+    "taste_graph": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "nodes": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/graph_node"}
+        },
+        "edges": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/graph_edge"}
+        }
+      }
+    },
+    "graph_node": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "kind", "label"],
+      "properties": {
+        "id": {"type": "string"},
+        "kind": {"type": "string"},
+        "label": {"type": "string"},
+        "weight": {"type": "number"}
+      }
+    },
+    "graph_edge": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["from", "to", "relation"],
+      "properties": {
+        "from": {"type": "string"},
+        "to": {"type": "string"},
+        "relation": {"type": "string"},
+        "weight": {"type": "number"}
+      }
+    },
+    "provenance_item": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["event_id", "claim"],
+      "properties": {
+        "event_id": {"type": "string"},
+        "claim": {"type": "string"},
+        "confidence": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      }
+    }
+  }
+}

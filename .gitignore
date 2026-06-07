@@ -1,0 +1,37 @@
+# Secrets and local credentials
+.env
+.env.*
+!.env.example
+*.local
+*.token
+*.token.json
+.spotify_token.json
+.spotify_pkce.json
+
+# Runtime state and private memory
+memory/
+queue/
+radio/
+library/audio/
+library/sidecars/
+library/*.sqlite
+browser-profile/
+browser-artifacts/
+output/
+.playwright-cli/
+
+# Dependencies and build output
+node_modules/
+.venv/
+venv/
+__pycache__/
+*.pyc
+dist/
+build/
+coverage/
+
+# Logs and OS/editor files
+*.log
+.DS_Store
+.idea/
+.vscode/
