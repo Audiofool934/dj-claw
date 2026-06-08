@@ -1,0 +1,55 @@
+{
+  "profile_id": "example",
+  "version": "0.1",
+  "updated_at": "2026-01-02T10:00:00Z",
+  "summary": "Synthetic example memory for public tests and docs.",
+  "stable_preferences": [
+    {
+      "label": "spacious guitar",
+      "description": "Positive taste signal for spacious guitar.",
+      "facets": ["spacious guitar"],
+      "confidence": 0.81,
+      "last_seen": "2026-01-01T20:00:00Z",
+      "evidence_event_ids": ["evt_001"]
+    },
+    {
+      "label": "wide-screen drums",
+      "description": "Positive taste signal for wide-screen drums.",
+      "facets": ["wide-screen drums"],
+      "confidence": 0.9,
+      "last_seen": "2026-01-02T09:35:00Z",
+      "evidence_event_ids": ["evt_003", "evt_004"]
+    }
+  ],
+  "negative_preferences": [
+    {
+      "label": "muddy mix",
+      "description": "Negative taste signal for muddy mix.",
+      "facets": ["muddy mix"],
+      "confidence": 0.56,
+      "last_seen": "2026-01-01T20:04:00Z",
+      "evidence_event_ids": ["evt_002"]
+    }
+  ],
+  "scene_associations": [
+    {
+      "scene": "late-night walk",
+      "preferences": ["spacious guitar", "slow build", "nocturnal atmosphere"],
+      "avoid": ["muddy mix", "generic chorus"],
+      "confidence": 0.7
+    }
+  ],
+  "memory_anchors": [
+    {
+      "label": "Wants music that feels like climbing into daylight.",
+      "description": "Wants music that feels like climbing into daylight.",
+      "related_subjects": ["morning ascent"],
+      "confidence": 0.85
+    }
+  ],
+  "current_trends": [],
+  "taste_graph": {"nodes": [], "edges": []},
+  "provenance": [
+    {"event_id": "evt_001", "claim": "spacious guitar", "confidence": 0.81}
+  ]
+}

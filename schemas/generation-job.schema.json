@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Audiofool934/dj-claw/schemas/generation-job.schema.json",
+  "title": "GenerationJob",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "status", "prompt_package_id", "backend", "created_at"],
+  "properties": {
+    "id": {"type": "string"},
+    "status": {
+      "type": "string",
+      "enum": ["draft", "approved", "queued", "generating", "generated", "imported", "failed", "rated"]
+    },
+    "prompt_package_id": {"type": "string"},
+    "backend": {"type": "string", "description": "manual, local, hosted, or provider adapter id"},
+    "backend_task_id": {"type": "string"},
+    "result_track_ids": {"type": "array", "items": {"type": "string"}},
+    "error": {"type": "string"},
+    "created_at": {"type": "string", "format": "date-time"},
+    "updated_at": {"type": "string", "format": "date-time"}
+  }
+}

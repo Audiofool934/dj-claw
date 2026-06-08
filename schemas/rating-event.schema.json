@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Audiofool934/dj-claw/schemas/rating-event.schema.json",
+  "title": "RatingEvent",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "track_id", "created_at"],
+  "properties": {
+    "id": {"type": "string"},
+    "track_id": {"type": "string"},
+    "stars": {"type": "integer", "minimum": 1, "maximum": 5},
+    "liked": {"type": "boolean"},
+    "skipped": {"type": "boolean"},
+    "scores": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "emotional_resonance": {"type": "number", "minimum": 0, "maximum": 10},
+        "originality": {"type": "number", "minimum": 0, "maximum": 10},
+        "vocal_quality": {"type": "number", "minimum": 0, "maximum": 10},
+        "arrangement_quality": {"type": "number", "minimum": 0, "maximum": 10},
+        "production_quality": {"type": "number", "minimum": 0, "maximum": 10},
+        "replay_value": {"type": "number", "minimum": 0, "maximum": 10},
+        "radio_suitability": {"type": "number", "minimum": 0, "maximum": 10}
+      }
+    },
+    "note": {"type": "string"},
+    "mood_context": {"type": "string"},
+    "created_at": {"type": "string", "format": "date-time"}
+  }
+}

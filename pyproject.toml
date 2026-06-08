@@ -1,0 +1,33 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "dj-claw"
+version = "0.1.0"
+description = "Long-term music taste memory and agentic DJ interaction framework"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [
+  { name = "Audiofool" }
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8"
+]
+schema = [
+  "jsonschema>=4"
+]
+
+[project.scripts]
+djclaw = "djclaw.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/djclaw"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

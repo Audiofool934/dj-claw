@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Audiofool934/dj-claw/schemas/track.schema.json",
+  "title": "Track",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "title", "source_backend", "created_at"],
+  "properties": {
+    "id": {"type": "string"},
+    "title": {"type": "string"},
+    "artists": {"type": "array", "items": {"type": "string"}},
+    "album": {"type": "string"},
+    "source_backend": {"type": "string"},
+    "provider_track_id": {"type": "string"},
+    "provider_uri": {"type": "string"},
+    "audio_url": {"type": "string"},
+    "audio_path": {"type": "string"},
+    "image_url": {"type": "string"},
+    "image_path": {"type": "string"},
+    "video_url": {"type": "string"},
+    "duration_seconds": {"type": "number"},
+    "prompt_package_id": {"type": "string"},
+    "model_version": {"type": "string"},
+    "tags": {"type": "array", "items": {"type": "string"}},
+    "created_at": {"type": "string", "format": "date-time"}
+  }
+}

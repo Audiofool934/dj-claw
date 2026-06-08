@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Audiofool934/dj-claw/schemas/prompt-package.schema.json",
+  "title": "PromptPackage",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "title", "mode", "prompt", "style_tags", "negative_tags", "created_at"],
+  "properties": {
+    "id": {"type": "string"},
+    "title": {"type": "string"},
+    "mode": {"type": "string", "enum": ["brief", "simple", "custom", "revision"]},
+    "prompt": {"type": "string"},
+    "lyrics": {"type": "string"},
+    "style_tags": {"type": "array", "items": {"type": "string"}},
+    "negative_tags": {"type": "array", "items": {"type": "string"}},
+    "concept": {"type": "string"},
+    "mood": {"type": "string"},
+    "references": {"type": "array", "items": {"type": "string"}},
+    "risk_notes": {"type": "string"},
+    "created_at": {"type": "string", "format": "date-time"},
+    "updated_at": {"type": "string", "format": "date-time"}
+  }
+}
